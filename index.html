@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ansar Azhar | Software Developer, Automation and Integration">
+
+  <title>Ansar Azhar | Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #161616;
+      --fg: #e0e0e0;
+      --muted: #999999;
+      --accent: #d0d0d0;
+      --border: #3b3b3b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    section {
+      scroll-margin-top: 30px;
+    }
+
+    /* Navigation */
+
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      font-size: 13px;
+    }
+
+    /* Introduction */
+
+    #intro {
+      padding: 90px 0 80px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 7vw, 76px);
+      font-weight: normal;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      color: var(--accent);
+      margin: 24px 0;
+    }
+
+    .role {
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .intro-description {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* Projects */
+
+    #projects {
+      padding-bottom: 80px;
+    }
+
+    .section-heading {
+      font-size: 20px;
+      font-weight: normal;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 20px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .project:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-number {
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    .project h3 {
+      font-size: 19px;
+      font-weight: normal;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 650px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    .tag::before {
+      content: "[";
+    }
+
+    .tag::after {
+      content: "]";
+    }
+
+    /* Contact */
+
+    #contact {
+      padding: 50px 0 70px;
+    }
+
+    .contact-description {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .email-link {
+      color: var(--accent);
+      font-size: 14px;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Footer */
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        font-size: 12px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 12px;
+      }
+
+      #intro {
+        padding: 60px 0;
+      }
+
+      .hero-title {
+        font-size: 42px;
+      }
+
+      .role {
+        font-size: 13px;
+      }
+
+      .project {
+        grid-template-columns: 25px minmax(0, 1fr);
+        gap: 12px;
+        padding: 26px 0;
+      }
+
+      .project h3 {
+        font-size: 17px;
+      }
+
+      .project p {
+        font-size: 13px;
+      }
+
+      #projects {
+        padding-bottom: 50px;
+      }
+
+      #contact {
+        padding: 40px 0 50px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Navigation -->
+
+    <header>
+      <nav aria-label="Main navigation">
+
+    
+        <ul class="nav-links">
+          <li><a href="#intro">Intro</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- Introduction -->
+
+      <section id="intro">
+
+        <p class="section-heading">
+        INTRODUCTION
+        </p>
+
+        <h1 class="hero-title">
+          Ansar Azhar
+        </h1>
+
+        <p class="role">
+          Software Developer<br>
+          Automation / Integration
+        </p>
+
+        <p class="intro-description">
+          I'm a software developer based in Malaysia.
+          My work mainly involves software development,
+          business automation, API integration and
+          internal business applications.
+        </p>
+
+      </section>
+
+      <!-- Projects -->
+
+      <section id="projects">
+
+        <h2 class="section-heading">
+          PROJECTS
+        </h2>
+
+        <!-- Project 01 -->
+
+        <article class="project">
+
+          <span class="project-number">-</span>
+
+          <div>
+
+            <h3>GHL Local Payment Integration</h3>
+
+            <p>
+              A planned custom payment integration for
+              GoHighLevel to support Malaysian payment
+              gateways. The project covers payment
+              processing, transaction verification
+              and payment callbacks.
+            </p>
+
+    
+
+          </div>
+
+        </article>
+
+        <!-- Project 02 -->
+
+        <article class="project">
+
+          <span class="project-number">-</span>
+
+          <div>
+
+            <h3>GHL Workflow Automation</h3>
+
+            <p>
+              Development and configuration of business
+              automation using GoHighLevel. Includes lead
+              qualification, CRM pipelines, appointment
+              booking, WhatsApp automation and AI agents.
+            </p>
+
+      
+
+          </div>
+
+        </article>
+
+        <!-- Project 03 -->
+
+        <article class="project">
+
+          <span class="project-number">-</span>
+
+          <div>
+
+            <h3>GHL Webhook Integration</h3>
+
+            <p>
+              Integration between GoHighLevel and external
+              applications using REST APIs and webhooks.
+              Handles incoming events, data mapping,
+              contact synchronization and workflow triggers.
+            </p>
+
+     
+
+          </div>
+
+        </article>
+
+        <!-- Project 04 -->
+
+        <article class="project">
+
+          <span class="project-number">-</span>
+
+          <div>
+
+            <h3>Internal Monitoring System</h3>
+
+            <p>
+              Development of an internal application
+              for monitoring business operations and
+              tracking operational activities.
+            </p>
+
+               </div>
+
+        </article>
+
+        <!-- Project 05 -->
+
+        <article class="project">
+
+          <span class="project-number">-</span>
+
+          <div>
+
+            <h3>Internal Android Application</h3>
+
+            <p>
+              Development of an Android-based distribution
+              system using Java. The application was built
+              for internal use to support daily distribution
+              operations.
+            </p>
+
+               </div>
+
+        </article>
+
+      </section>
+
+      <!-- Contact -->
+
+      <section id="contact">
+
+        <h2 class="section-heading">
+         CONTACT
+        </h2>
+
+        <p class="contact-description">
+          For work enquiries or project collaborations,
+          you can reach me by email.
+        </p>
+
+        <a class="email-link"
+           href="mailto:nooransarazhar@gmail.com">
+          nooransarazhar@gmail.com
+        </a>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+      <a href="#intro">Back to top &uarr;</a>
+    </footer>
+
+  </div>
+
+</body>
+</html>
+
